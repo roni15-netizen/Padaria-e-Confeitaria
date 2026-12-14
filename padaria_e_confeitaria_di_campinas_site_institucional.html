@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padaria e Confeitaria Di Campinas | Pães, Confeitaria &amp; Café na Vila Formosa</title>
+  <meta name="description" content="Padaria e Confeitaria Di Campinas LTDA (CNPJ 41.000.518/0001-02) - Pães frescos, confeitaria artesanal, cafeteria, refeições e mercearia na Vila Formosa, Campinas - SP." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#16100C',
+            cocoa: '#211812',
+            roast: '#2D2119',
+            cream: '#FAF5EE',
+            parchment: '#EADFD1',
+            caramel: {
+              DEFAULT: '#D98A2B',
+              light: '#EAA147',
+              dark: '#B86E16',
+            },
+            terracotta: '#B85D3B',
+            sand: '#B8A99A',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            caramel: '0 14px 32px -10px rgba(217, 138, 43, 0.32)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #16100C;
+      color: #FAF5EE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .caramel-gradient-text {
+      background: linear-gradient(135deg, #F5C37A 0%, #D98A2B 55%, #B85D3B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-bakery-bg {
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(217, 138, 43, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 12% 82%, rgba(184, 93, 59, 0.14) 0%, transparent 42%),
+        linear-gradient(to bottom, rgba(22, 16, 12, 0.78), rgba(22, 16, 12, 0.97)),
+        repeating-linear-gradient(45deg, rgba(250, 245, 238, 0.015) 0px, rgba(250, 245, 238, 0.015) 1px, transparent 1px, transparent 28px);
+    }
+
+    .card-warm-glow {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-warm-glow:hover {
+      transform: translateY(-3px);
+      border-color: rgba(217, 138, 43, 0.55);
+      box-shadow: 0 16px 34px -14px rgba(217, 138, 43, 0.24);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel selection:text-espresso">
+
+  <!-- ==================== CABEÇALHO FIXO (GLASSMORPHISM) ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-espresso/85 backdrop-blur-md border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Marca & Emblema Vetorial SVG (Trigo & Pão Artesanal) -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-full border border-caramel/60 bg-cocoa flex items-center justify-center group-hover:border-caramel group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-caramel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16c0-4.4 3.6-8 8-8s8 3.6 8 8v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z" />
+            <path d="M9 9.5l1.5 2.5" />
+            <path d="M12 8.5l1.5 2.5" />
+            <path d="M15 9.5l1.5 2.5" />
+            <path d="M12 3v2" />
+            <path d="M8.5 4.5l1 1.5" />
+            <path d="M15.5 4.5l-1 1.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif text-lg sm:text-xl font-bold tracking-wide text-cream leading-none">
+            DI CAMPINAS
+          </span>
+          <span class="block text-[10px] tracking-[0.26em] text-caramel uppercase mt-1 font-semibold">
+            Padaria &amp; Confeitaria
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-sand">
+        <a href="#inicio" class="hover:text-caramel transition-colors">Início</a>
+        <a href="#sobre" class="hover:text-caramel transition-colors">A Padaria</a>
+        <a href="#cardapio" class="hover:text-caramel transition-colors">Cardápio</a>
+        <a href="#encomendas" class="hover:text-caramel transition-colors">Encomendas</a>
+        <a href="#localizacao" class="hover:text-caramel transition-colors">Localização</a>
+      </nav>
+
+      <!-- Botão CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Kit Café da Manhã Completo')" class="bg-caramel hover:bg-caramel-light text-espresso font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow-caramel cursor-pointer">
+          Fazer Encomenda
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl border border-cream/15 bg-cocoa text-cream hover:border-caramel/60 transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cocoa border-b border-cream/10 px-6 py-5 space-y-2 text-sm shadow-2xl">
+      <a href="#inicio" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-cream hover:bg-roast hover:text-caramel transition">Início</a>
+      <a href="#sobre" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-cream hover:bg-roast hover:text-caramel transition">A Padaria</a>
+      <a href="#cardapio" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-cream hover:bg-roast hover:text-caramel transition">Cardápio</a>
+      <a href="#encomendas" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-cream hover:bg-roast hover:text-caramel transition">Encomendas</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-cream hover:bg-roast hover:text-caramel transition">Localização &amp; Balcão</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="hero-bakery-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-cream/10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Editorial -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cocoa border border-caramel/35 text-caramel text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-caramel animate-pulse"></span>
+            Vila Formosa • Campinas - SP
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] text-cream">
+            O aroma do pão quentinho e a doçura da <span class="caramel-gradient-text italic">confeitaria artesanal.</span>
+          </h1>
+
+          <p class="text-sand text-base sm:text-lg max-w-2xl leading-relaxed">
+            Na <strong class="text-cream font-semibold">Padaria e Confeitaria Di Campinas</strong>, cada fornada celebra o sabor de casa: pães crocantes, bolos frescos, café passado na hora, lanches saborosos e refeições rápidas na Vila Formosa.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button onclick="openOrderModal('Kit Café da Manhã Completo')" class="bg-caramel hover:bg-caramel-light text-espresso font-bold px-7 py-4 rounded-full transition shadow-caramel flex items-center gap-2.5 cursor-pointer">
+              <span>Encomendar para Retirada</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <a href="#cardapio" class="px-7 py-4 rounded-full border border-cream/20 hover:border-caramel/70 text-cream font-semibold transition">
+              Explorar Cardápio
+            </a>
+          </div>
+
+          <!-- Indicadores Rápidos -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-cream/10 max-w-xl">
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-caramel">Fornadas Diárias</p>
+              <p class="text-xs text-sand mt-0.5">Pães crocantes e frescos</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-caramel">Confeitaria &amp; Café</p>
+              <p class="text-xs text-sand mt-0.5">Bolos, doces e lanches</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-caramel">Vila Formosa</p>
+              <p class="text-xs text-sand mt-0.5">Campinas - SP</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão de Apresentação da Casa -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-cocoa border border-caramel/35 p-7 sm:p-9 shadow-2xl">
+            <div class="absolute -top-4 -right-4 w-28 h-28 bg-caramel/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col items-center text-center border border-cream/10 rounded-xl p-6 sm:p-7 bg-espresso/75">
+              <!-- Emblema Artesanal em SVG -->
+              <svg class="w-24 h-24 text-caramel mb-4" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" />
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+                <!-- Pão artesanal estilizado -->
+                <path d="M24 62C24 47 35 37 50 37C65 37 76 47 76 62V66C76 69.3 73.3 72 70 72H30C26.7 72 24 69.3 24 66V62Z" stroke="currentColor" stroke-width="2.4" />
+                <path d="M38 43L43 52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M50 40L55 50" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M62 43L66 52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Ramos de trigo -->
+                <path d="M50 21V31" stroke="#B85D3B" stroke-width="2" stroke-linecap="round" />
+                <path d="M43 24L47 29" stroke="#B85D3B" stroke-width="2" stroke-linecap="round" />
+                <path d="M57 24L53 29" stroke="#B85D3B" stroke-width="2" stroke-linecap="round" />
+              </svg>
+
+              <span class="text-[11px] uppercase tracking-[0.28em] text-caramel font-semibold">Tradição na Vila Formosa</span>
+              <h2 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-cream mt-1">PADARIA DI CAMPINAS</h2>
+              <p class="text-xs text-sand mt-1.5 max-w-xs">
+                Rua Paulino Santana, 305 • Vila Formosa • Campinas - SP
+              </p>
+
+              <div class="w-full h-px bg-cream/10 my-5"></div>
+
+              <div class="w-full space-y-2.5 text-left text-xs sm:text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-sand">Segunda a Sábado</span>
+                  <span class="text-cream font-semibold">06:00 às 21:00</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-sand">Domingos e Feriados</span>
+                  <span class="text-cream font-semibold">06:30 às 20:00</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-sand">Atendimento</span>
+                  <span class="text-caramel font-semibold">Balcão, Café &amp; Encomendas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-sand px-1">
+              <span>Desde 25/02/2021 em Campinas</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Rua+Paulino+Santana+305+Vila+Formosa+Campinas+SP" target="_blank" rel="noopener noreferrer" class="text-caramel hover:text-caramel-light font-semibold transition">
+                Ver no Mapa &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO NOSSA PADARIA ==================== -->
+  <section id="sobre" class="py-20 lg:py-24 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Narrativa Institucional -->
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Nossa Padaria</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream leading-tight">
+            Ponto de encontro diário para saborear bons momentos em Campinas.
+          </h2>
+          <p class="text-sand leading-relaxed">
+            Inaugurada em <strong class="text-cream font-semibold">25 de fevereiro de 2021</strong>, a <strong class="text-cream font-semibold">Padaria e Confeitaria Di Campinas LTDA</strong> construiu sua presença na <strong class="text-cream font-semibold">Vila Formosa</strong> reunindo o melhor da panificação, confeitaria artesanal, cafeteria e conveniência alimentar.
+          </p>
+          <p class="text-sand leading-relaxed">
+            Localizada na <strong class="text-cream font-semibold">Rua Paulino Santana, 305</strong>, atendemos moradores, famílias e trabalhadores da região desde o primeiro café da manhã até o lanche da tarde, refeições rápidas e compras essenciais de mercearia.
+          </p>
+        </div>
+
+        <!-- 4 Cards de Especialidades -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 reveal">
+          <!-- Card 1 -->
+          <div class="bg-cocoa border border-cream/10 rounded-2xl p-6 card-warm-glow">
+            <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16c0-4.4 3.6-8 8-8s8 3.6 8 8v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 10l1.5 2.5M14 10l1.5 2.5" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cream mb-2">Pães &amp; Fornadas Frescas</h3>
+            <p class="text-sm text-sand leading-relaxed">
+              Pão francês crocante saindo a todo instante, pães doces, baguetes, bisnaguinhas e revenda selecionada de panificados frescos.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-cocoa border border-cream/10 rounded-2xl p-6 card-warm-glow">
+            <div class="w-11 h-11 rounded-xl bg-terracotta/20 text-caramel-light flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m-6 6h12a2 2 0 012 2v5H4v-5a2 2 0 012-2zm2-4h8v4H8V8z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cream mb-2">Confeitaria &amp; Bolos</h3>
+            <p class="text-sm text-sand leading-relaxed">
+              Bolos caseiros fofinhos, tortas confeitadas, sonhos, carolinas, doces finos e encomendas personalizadas para aniversários e festas.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-cocoa border border-cream/10 rounded-2xl p-6 card-warm-glow">
+            <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cream mb-2">Café, Lanches &amp; Sucos</h3>
+            <p class="text-sm text-sand leading-relaxed">
+              Cafés expressos, cappuccinos, chás, salgados assados e fritos na hora, lanches na chapa e sucos naturais refrescantes.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-cocoa border border-cream/10 rounded-2xl p-6 card-warm-glow">
+            <div class="w-11 h-11 rounded-xl bg-terracotta/20 text-caramel-light flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M5 6v14h14V6M9 10h6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cream mb-2">Almoço &amp; Mercearia</h3>
+            <p class="text-sm text-sand leading-relaxed">
+              Pratos executivos e refeições rápidas saborosas, além de mercearia completa com laticínios, frios, bebidas e itens essenciais do dia a dia.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARDÁPIO / VITRINE FILTRÁVEL ==================== -->
+  <section id="cardapio" class="py-20 lg:py-24 bg-cocoa/45 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Vitrine &amp; Cardápio</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mt-2">
+          Sabores preparados para cada hora do dia
+        </h2>
+        <p class="text-sand text-sm sm:text-base mt-3">
+          Navegue pelas categorias abaixo e clique em <strong class="text-cream">Encomendar</strong> para gerar seu protocolo de retirada no balcão.
+        </p>
+
+        <!-- Abas de Filtro Interativas -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-full bg-cocoa border border-cream/10">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-caramel text-espresso transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="paes-salgados" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-sand hover:text-cream transition cursor-pointer">
+            Pães &amp; Salgados
+          </button>
+          <button data-filter="confeitaria-bolos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-sand hover:text-cream transition cursor-pointer">
+            Confeitaria &amp; Bolos
+          </button>
+          <button data-filter="cafe-pratos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-sand hover:text-cream transition cursor-pointer">
+            Café, Lanches &amp; Pratos
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 6 Itens -->
+      <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Item 1 -->
+        <article data-category="paes-salgados" class="menu-card reveal bg-cocoa border border-cream/10 rounded-2xl p-6 flex flex-col justify-between card-warm-glow">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-caramel font-semibold">Pães &amp; Salgados</span>
+              <span class="font-serif text-lg font-bold text-caramel">R$ 19,90/kg</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cream mt-2">Cesta de Pães Frescos da Casa</h3>
+            <p class="text-sm text-sand mt-2 leading-relaxed">
+              Pão francês tradicional com casca dourada e miolo macio, acompanhado de opções de pão de leite, sovado e baguete artesanal.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cream/10 flex items-center justify-between">
+            <span class="text-xs text-sand">Fornadas contínuas</span>
+            <button onclick="openOrderModal('Cesta de Pães Frescos da Casa')" class="text-xs font-bold text-caramel hover:text-caramel-light flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article data-category="paes-salgados" class="menu-card reveal bg-cocoa border border-cream/10 rounded-2xl p-6 flex flex-col justify-between card-warm-glow">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-caramel font-semibold">Pães &amp; Salgados</span>
+              <span class="font-serif text-lg font-bold text-caramel">R$ 75,00</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cream mt-2">Cento de Salgados Variados</h3>
+            <p class="text-sm text-sand mt-2 leading-relaxed">
+              Coxinha de frango com requeijão, risoles de presunto e queijo, bolinha de queijo, quibe e esfiha assada preparados sob encomenda.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cream/10 flex items-center justify-between">
+            <span class="text-xs text-sand">Ideal para festas &amp; reuniões</span>
+            <button onclick="openOrderModal('Cento de Salgados Variados')" class="text-xs font-bold text-caramel hover:text-caramel-light flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article data-category="confeitaria-bolos" class="menu-card reveal bg-cocoa border border-caramel/45 rounded-2xl p-6 flex flex-col justify-between card-warm-glow relative">
+          <span class="absolute -top-3 right-5 bg-caramel text-espresso text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Destaque da Casa
+          </span>
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-caramel font-semibold">Confeitaria &amp; Bolos</span>
+              <span class="font-serif text-lg font-bold text-caramel">R$ 68,00/kg</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cream mt-2">Torta Confeitada &amp; Bolos Festivos</h3>
+            <p class="text-sm text-sand mt-2 leading-relaxed">
+              Massa leve umedecida com recheios cremosos de brigadeiro gourmet, ninho com morango, prestígio ou doce de leite artesanal.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cream/10 flex items-center justify-between">
+            <span class="text-xs text-sand">Sob encomenda</span>
+            <button onclick="openOrderModal('Torta Confeitada & Bolos Festivos')" class="text-xs font-bold text-caramel hover:text-caramel-light flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article data-category="confeitaria-bolos" class="menu-card reveal bg-cocoa border border-cream/10 rounded-2xl p-6 flex flex-col justify-between card-warm-glow">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-caramel font-semibold">Confeitaria &amp; Bolos</span>
+              <span class="font-serif text-lg font-bold text-caramel">R$ 26,00</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cream mt-2">Bolo Caseiro Tradicional da Tarde</h3>
+            <p class="text-sm text-sand mt-2 leading-relaxed">
+              Sabores clássicos de cenoura com calda de chocolate, fubá cremoso com erva-doce, laranja, milho verde e chocolate fofinho.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cream/10 flex items-center justify-between">
+            <span class="text-xs text-sand">Unidade inteira</span>
+            <button onclick="openOrderModal('Bolo Caseiro Tradicional da Tarde')" class="text-xs font-bold text-caramel hover:text-caramel-light flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article data-category="cafe-pratos" class="menu-card reveal bg-cocoa border border-cream/10 rounded-2xl p-6 flex flex-col justify-between card-warm-glow">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-caramel font-semibold">Café, Lanches &amp; Pratos</span>
+              <span class="font-serif text-lg font-bold text-caramel">R$ 24,90</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cream mt-2">Combo Café da Manhã Completo</h3>
+            <p class="text-sm text-sand mt-2 leading-relaxed">
+              Pão na chapa com manteiga, ovos mexidos cremosos, café com leite ou expresso, fatia de bolo caseiro e suco natural de laranja.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cream/10 flex items-center justify-between">
+            <span class="text-xs text-sand">Servido no salão ou retirada</span>
+            <button onclick="openOrderModal('Combo Café da Manhã Completo')" class="text-xs font-bold text-caramel hover:text-caramel-light flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article data-category="cafe-pratos" class="menu-card reveal bg-cocoa border border-cream/10 rounded-2xl p-6 flex flex-col justify-between card-warm-glow">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-wider text-caramel font-semibold">Café, Lanches &amp; Pratos</span>
+              <span class="font-serif text-lg font-bold text-caramel">R$ 28,90</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cream mt-2">Prato Executivo &amp; Lanches na Chapa</h3>
+            <p class="text-sm text-sand mt-2 leading-relaxed">
+              Refeições caseiras equilibradas servidas no almoço, além de beirutes, misto quente especial e lanches artesanais preparados na hora.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cream/10 flex items-center justify-between">
+            <span class="text-xs text-sand">Almoço &amp; lanche</span>
+            <button onclick="openOrderModal('Prato Executivo & Lanches na Chapa')" class="text-xs font-bold text-caramel hover:text-caramel-light flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BANNER ENCOMENDAS & CAFÉ CORPORATIVO ==================== -->
+  <section id="encomendas" class="py-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-cocoa via-roast to-espresso border border-caramel/35 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-72 h-72 bg-caramel/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Eventos &amp; Café Corporativo</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream leading-tight">
+              Kits de café da manhã, bolos decorados e salgados para suas ocasiões especiais.
+            </h2>
+            <p class="text-sand leading-relaxed text-sm sm:text-base">
+              Organize reuniões empresariais, aniversários ou encontros em família com praticidade. Monte seu pedido com antecedência e retire tudo fresquinho no nosso balcão na <strong class="text-cream">Vila Formosa</strong>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <button onclick="openOrderModal('Kit Café Corporativo / Eventos')" class="w-full sm:w-auto bg-caramel hover:bg-caramel-light text-espresso font-bold px-8 py-4 rounded-full transition shadow-caramel text-center cursor-pointer">
+              Gerar Protocolo de Encomenda
+            </button>
+            <a href="#localizacao" class="w-full sm:w-auto px-8 py-4 rounded-full border border-cream/20 hover:border-caramel text-cream font-semibold text-center transition">
+              Retirada na Rua Paulino Santana, 305
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCALIZAÇÃO & ENCOMENDA / RESERVA DE BALCÃO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Coluna Endereço & Atendimento Presencial -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Onde Estamos</span>
+            <h2 class="font-serif text-3xl font-bold text-cream mt-2">Visite Nossa Casa na Vila Formosa</h2>
+            <p class="text-sand text-sm mt-2 leading-relaxed">
+              Venha tomar um café fresco conosco ou retire sua encomenda diretamente em nosso balcão de atendimento.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="p-5 rounded-2xl bg-cocoa border border-cream/10">
+              <p class="text-xs uppercase tracking-wider text-caramel font-semibold">Telefone &amp; WhatsApp (Espaço Reservado)</p>
+              <p class="text-cream font-semibold text-base mt-1">(19) 99999-0000</p>
+              <a href="https://wa.me/5519999990000" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-caramel hover:text-caramel-light transition">
+                <span>Iniciar conversa no WhatsApp &rarr;</span>
+              </a>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cocoa border border-cream/10">
+              <p class="text-xs uppercase tracking-wider text-caramel font-semibold">Atendimento Presencial &amp; Balcão</p>
+              <p class="text-cream font-medium mt-1">Segunda a Sábado: 06:00 às 21:00</p>
+              <p class="text-sand">Domingos e Feriados: 06:30 às 20:00</p>
+              <p class="text-xs text-sand mt-2.5 leading-relaxed">
+                Gere seu protocolo ao lado para copiar o pedido ou enviar diretamente para o WhatsApp da loja na <strong class="text-cream">Rua Paulino Santana, 305</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário Rápido de Encomenda & Reserva de Balcão -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-cocoa border border-cream/10 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <h3 class="font-serif text-2xl font-bold text-cream">Encomenda &amp; Reserva de Balcão</h3>
+            <p class="text-sm text-sand mt-1 mb-6">
+              Preencha os dados do seu pedido para gerar um protocolo exclusivo e copiar o resumo formatado para retirada na loja.
+            </p>
+
+            <form id="quickOrderForm" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="quickName" class="block text-xs uppercase tracking-wider text-sand mb-1.5">Seu Nome *</label>
+                  <input type="text" id="quickName" required placeholder="Ex: Mariana Oliveira" class="w-full px-4 py-3 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel" />
+                </div>
+                <div>
+                  <label for="quickPickup" class="block text-xs uppercase tracking-wider text-sand mb-1.5">Data &amp; Horário de Retirada *</label>
+                  <input type="text" id="quickPickup" required placeholder="Ex: Sábado às 08:30" class="w-full px-4 py-3 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="quickItem" class="block text-xs uppercase tracking-wider text-sand mb-1.5">Item ou Kit Desejado *</label>
+                  <select id="quickItem" class="w-full px-4 py-3 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel">
+                    <option value="Kit Café da Manhã Completo">Kit Café da Manhã Completo</option>
+                    <option value="Cesta de Pães Frescos da Casa">Cesta de Pães Frescos da Casa</option>
+                    <option value="Cento de Salgados Variados">Cento de Salgados Variados</option>
+                    <option value="Torta Confeitada & Bolos Festivos">Torta Confeitada &amp; Bolos Festivos</option>
+                    <option value="Bolo Caseiro Tradicional da Tarde">Bolo Caseiro Tradicional da Tarde</option>
+                    <option value="Prato Executivo & Lanches na Chapa">Prato Executivo &amp; Lanches na Chapa</option>
+                    <option value="Kit Café Corporativo / Eventos">Kit Café Corporativo / Eventos</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="quickNotes" class="block text-xs uppercase tracking-wider text-sand mb-1.5">Quantidade / Observações</label>
+                  <input type="text" id="quickNotes" placeholder="Ex: 1 bolo de cenoura + 15 pães franceses" class="w-full px-4 py-3 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel" />
+                </div>
+              </div>
+
+              <div id="quickError" class="hidden p-3.5 rounded-xl bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-medium"></div>
+
+              <button type="submit" class="w-full bg-caramel hover:bg-caramel-light text-espresso font-bold py-3.5 rounded-xl transition shadow-caramel cursor-pointer">
+                Gerar Protocolo de Encomenda
+              </button>
+            </form>
+
+            <!-- Resultado do Protocolo Gerado -->
+            <div id="quickResultBox" class="hidden mt-6 p-5 rounded-2xl bg-espresso border border-caramel/45 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-serif text-base font-bold text-cream">Protocolo de Reserva Gerado</span>
+                <span id="quickProtocolBadge" class="px-3 py-1 rounded-full bg-caramel text-espresso font-mono text-xs font-bold"></span>
+              </div>
+
+              <pre id="quickFormattedSummary" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-sand bg-cocoa/80 p-3.5 rounded-xl border border-cream/10 leading-relaxed"></pre>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="copyOrderText('quickFormattedSummary', 'quickCopyFeedback')" class="px-4 py-2.5 rounded-xl bg-caramel hover:bg-caramel-light text-espresso text-xs font-bold transition cursor-pointer">
+                    Copiar Pedido
+                  </button>
+                  <button type="button" onclick="openWhatsAppFromSummary('quickFormattedSummary')" class="px-4 py-2.5 rounded-xl border border-caramel/60 hover:bg-caramel/15 text-caramel text-xs font-bold transition cursor-pointer">
+                    Enviar no WhatsApp
+                  </button>
+                </div>
+                <span id="quickCopyFeedback" class="text-xs text-caramel font-semibold hidden">Pedido copiado para a área de transferência!</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Paulino+Santana+305+Vila+Formosa+Campinas+SP" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cream hover:text-caramel underline">
+                  Ver rota até a loja &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ CORPORATIVO ==================== -->
+  <footer class="bg-cocoa border-t border-cream/10 py-12 text-xs text-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-cream/10">
+        <div>
+          <span class="font-serif text-lg font-bold text-cream tracking-wide">PADARIA E CONFEITARIA DI CAMPINAS</span>
+          <p class="mt-1 text-sand">Panificação, confeitaria artesanal, cafeteria, refeições e mercearia na Vila Formosa, Campinas - SP.</p>
+        </div>
+        <div class="flex flex-wrap gap-6 font-medium">
+          <a href="#inicio" class="hover:text-caramel transition">Início</a>
+          <a href="#sobre" class="hover:text-caramel transition">A Padaria</a>
+          <a href="#cardapio" class="hover:text-caramel transition">Cardápio</a>
+          <a href="#encomendas" class="hover:text-caramel transition">Encomendas</a>
+          <a href="#localizacao" class="hover:text-caramel transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 leading-relaxed">
+        <div>
+          <p class="text-cream font-semibold">PADARIA E CONFEITARIA DI CAMPINAS LTDA — CNPJ: 41.000.518/0001-02</p>
+          <p>Rua Paulino Santana, 305 — Vila Formosa, Campinas - SP, CEP 13045-030 • Tel/WhatsApp: (19) 99999-0000</p>
+        </div>
+        <p class="sm:text-right text-sand">
+          &copy; <span id="currentYear"></span> Padaria e Confeitaria Di Campinas LTDA. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE ENCOMENDA & RESERVA DE BALCÃO ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-cocoa border border-caramel/45 rounded-2xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeOrderModal()" aria-label="Fechar janela" class="absolute top-4 right-4 text-sand hover:text-cream p-1.5 rounded-lg hover:bg-roast transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.25em] text-caramel font-semibold">Reserva de Balcão</span>
+      <h3 class="font-serif text-2xl font-bold text-cream mt-1">Encomendar na Di Campinas</h3>
+      <p class="text-xs text-sand mt-1 mb-5">Retirada presencial na Rua Paulino Santana, 305 — Vila Formosa, Campinas - SP.</p>
+
+      <form id="modalOrderForm" class="space-y-4" novalidate>
+        <div>
+          <label for="modalName" class="block text-xs uppercase tracking-wider text-sand mb-1">Seu Nome *</label>
+          <input type="text" id="modalName" required placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel" />
+        </div>
+
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-sand mb-1">Produto ou Kit *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel">
+            <option value="Kit Café da Manhã Completo">Kit Café da Manhã Completo</option>
+            <option value="Cesta de Pães Frescos da Casa">Cesta de Pães Frescos da Casa</option>
+            <option value="Cento de Salgados Variados">Cento de Salgados Variados</option>
+            <option value="Torta Confeitada & Bolos Festivos">Torta Confeitada &amp; Bolos Festivos</option>
+            <option value="Bolo Caseiro Tradicional da Tarde">Bolo Caseiro Tradicional da Tarde</option>
+            <option value="Prato Executivo & Lanches na Chapa">Prato Executivo &amp; Lanches na Chapa</option>
+            <option value="Kit Café Corporativo / Eventos">Kit Café Corporativo / Eventos</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modalPickup" class="block text-xs uppercase tracking-wider text-sand mb-1">Data e Horário de Retirada *</label>
+          <input type="text" id="modalPickup" required placeholder="Ex: Domingo às 09:00" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel" />
+        </div>
+
+        <div>
+          <label for="modalNotes" class="block text-xs uppercase tracking-wider text-sand mb-1">Quantidade / Observações</label>
+          <input type="text" id="modalNotes" placeholder="Ex: 1 torta de brigadeiro (1,5 kg)" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-cream text-sm focus:outline-none focus:border-caramel" />
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-500/40 text-red-200 text-xs font-medium"></div>
+
+        <button type="submit" class="w-full bg-caramel hover:bg-caramel-light text-espresso font-bold py-3 rounded-xl transition shadow-caramel cursor-pointer">
+          Gerar Protocolo da Encomenda
+        </button>
+      </form>
+
+      <!-- Protocolo Gerado no Modal -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-xl bg-espresso border border-caramel/45 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-serif text-sm font-bold text-cream">Protocolo Confirmado</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-caramel text-espresso font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-sand bg-cocoa/80 p-3 rounded-lg border border-cream/10 leading-relaxed"></pre>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyOrderText('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-lg bg-caramel hover:bg-caramel-light text-espresso text-xs font-bold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="openWhatsAppFromSummary('modalFormattedSummary')" class="px-3.5 py-2 rounded-lg border border-caramel/60 hover:bg-caramel/15 text-caramel text-xs font-bold transition cursor-pointer">
+              Enviar no WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-caramel font-semibold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    // Número fictício de espaço reservado (altere aqui para atualizar o envio de pedidos no WhatsApp)
+    const WHATSAPP_NUMBER = '5519999990000';
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro do Cardápio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-caramel', 'text-espresso', 'font-bold');
+          b.classList.add('text-sand', 'font-medium');
+        });
+        btn.classList.add('bg-caramel', 'text-espresso', 'font-bold');
+        btn.classList.remove('text-sand', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        menuCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Encomenda
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Geração de protocolo DC-XXXX e resumo formatado
+    function buildOrderProtocol(name, item, pickup, notes) {
+      const protocol = 'DC-' + Math.floor(1000 + Math.random() * 9000);
+      const notesLine = notes ? `\nObservações: ${notes}` : '';
+      const summary =
+        `PADARIA E CONFEITARIA DI CAMPINAS LTDA\n` +
+        `Protocolo de Encomenda: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `Pedido: ${item}\n` +
+        `Retirada prevista: ${pickup}${notesLine}\n` +
+        `Local: Rua Paulino Santana, 305 — Vila Formosa, Campinas - SP`;
+
+      return { protocol, summary };
+    }
+
+    // Submissão do formulário rápido
+    document.getElementById('quickOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('quickName').value.trim();
+      const pickup = document.getElementById('quickPickup').value.trim();
+      const item = document.getElementById('quickItem').value;
+      const notes = document.getElementById('quickNotes').value.trim();
+      const errorBox = document.getElementById('quickError');
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Por favor, informe seu nome para identificar a encomenda no balcão.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!pickup) {
+        errorBox.textContent = 'Informe a data e o horário desejados para retirada.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('quickCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildOrderProtocol(name, item, pickup, notes);
+
+      document.getElementById('quickProtocolBadge').textContent = protocol;
+      document.getElementById('quickFormattedSummary').textContent = summary;
+      document.getElementById('quickResultBox').classList.remove('hidden');
+    });
+
+    // Submissão do formulário do modal
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const item = modalItemSelect.value;
+      const pickup = document.getElementById('modalPickup').value.trim();
+      const notes = document.getElementById('modalNotes').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2 || !pickup) {
+        errorBox.textContent = 'Por favor, preencha seu nome e o horário previsto de retirada.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildOrderProtocol(name, item, pickup, notes);
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar pedido para área de transferência
+    function copyOrderText(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto acima para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar resumo formatado diretamente para o WhatsApp
+    function openWhatsAppFromSummary(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(text);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Animação suave ao rolar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
